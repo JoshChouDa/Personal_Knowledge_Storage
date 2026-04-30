@@ -59,6 +59,22 @@ PCIe 6.0.1 官方基础规范（PCI-SIG 发布），定义 PCI Express 架构的
 - Ch.3-5、Ch.7-10 的具体页码需在阅读时补充到速查表
 - 安全 (IDE/DOE) 和 CXL 相关的附录内容需确认位置
 
+### 按章节拆分的笔记（1 章 = 1 篇）
+
+| 章节 | 笔记 | DWC 对应 |
+|------|------|---------|
+| Ch.1 Introduction | [[pcie-spec-ch1-intro]] | [[dwc-ch1-overview]] |
+| Ch.2 Transaction Layer | [[pcie-spec-ch2-tlp]] | [[dwc-ch3-operations]] |
+| Ch.3 Data Link Layer | [[pcie-spec-ch3-dll]] | [[dwc-ch3-operations]] |
+| Ch.4 Physical Layer Logical | [[pcie-spec-ch4-phy-logical]] | [[dwc-ch2-architecture]] |
+| Ch.5 Power Management | [[pcie-spec-ch5-power]] | [[dwc-ch3-operations]] |
+| Ch.6 System Architecture | [[pcie-spec-ch6-system]] | [[dwc-ch3-operations]] |
+| Ch.7 Software Init & Config | [[pcie-spec-ch7-init-config]] | [[dwc-ch4-signals]] |
+| Ch.8 Electrical Sub-Block | [[pcie-spec-ch8-electrical]] | [[dwc-ch1-overview]] |
+| Ch.9 SR-IOV | [[pcie-spec-ch9-sriov]] | [[dwc-ch3-operations]] |
+| Ch.10 ATS | [[pcie-spec-ch10-ats]] | [[dwc-ch3-operations]] |
+
+理解型笔记：[[msi-msix]]（MSI/MSI-X — 串联协议 Ch.6.1.4+Ch.7.7 + DWC Ch.3.9+Ch.4.10-11）
+
 ## 相关笔记
-- [[msi-msix]] — MSI/MSI-X 中断机制：协议定义 + DWC 实现对照
-- [[dwc-pcie-ctl-dm-databook]] — DWC Databook 是这份协议规范的硬件实现参考
+- [[dwc-pcie-ctl-dm-databook]] — DWC Databook，本规范的硬件实现参考

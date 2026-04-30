@@ -38,3 +38,35 @@
 - `## 与我相关` → 和当前工作/兴趣的关联
 - `## 待验证` → 需要进一步实践确认的点
 - `## 相关笔记` → wiki-link `[[其他笔记]]`，构建知识图谱
+
+### PDF 导入工作流
+
+使用 `scripts/ingest_pdf.py` 将 PDF 文档按章节目录拆分为概念笔记。
+
+**拆分原则**：**1 章 = 1 篇笔记**，严格遵循 PDF 自身的目录结构（TOC），不主观切分。这保证任何 PDF 都能复现相同的拆分结果。
+
+**用法**：
+```
+python scripts/ingest_pdf.py <pdf_path> <vault_root> -c <category> [-s <subcategory>] [--slug <name>] [-t <tags>]
+```
+
+**示例**：
+```
+python scripts/ingest_pdf.py spec.pdf f:/kb -c pcie -s protocol --slug pcie-base-spec
+python scripts/ingest_pdf.py databook.pdf f:/kb -c pcie -s databook --slug dwc-databook
+```
+
+**输出**：
+- `vault/<cat>/<sub>/<slug>.md` — 索引笔记（含章节目录速查表）
+- `vault/<cat>/<sub>/<slug>-ch{slug}.md` — 按章拆分的笔记骨架（含小节表格、跨文档桥接占位）
+- `vault/attachments/<pdf>_toc.txt` — 原始目录文本
+
+**导入后的链路建设**（Claude Code 执行）：
+1. 对每一对相关的跨文档章节编写 `### 跨文档桥接` 内容，建立 `[[wiki-link]]`
+2. 更新 MOC（`<category>/_index.md`）的章节映射表
+3. 更新 `CLAUDE.md` 的目录结构（如果是新分类）
+
+**笔记类型约定**：
+- **索引型**：一个 PDF 对应一篇，含全章节目录速查表
+- **章节型**：1 章 = 1 篇，含小节结构、核心概念、跨文档桥接
+- **理解型**：用户手写，串联多个文档的某一主题（如 [[msi-msix]]）

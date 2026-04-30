@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import pdfplumber; print\\('pdfplumber OK'\\)\")",
+      "Bash(python -c \"import PyPDF2; print\\('PyPDF2 OK'\\)\")",
+      "Bash(python -c \"import fitz; print\\('pymupdf OK'\\)\")",
+      "Bash(python -c \"import pikepdf; print\\('pikepdf OK'\\)\")",
+      "Bash(python -m pip install pymupdf --quiet)",
+      "Bash(python -m pip --version)",
+      "Bash(python -c \"import urllib.request; print\\('urllib OK'\\)\")",
+      "Bash(where python *)",
+      "Read(//c/Program Files/**)",
+      "Bash(ls /c/Python*)",
+      "Read(//c/Users/Josh/AppData/Local/Programs/Python/**)",
+      "Bash(/c/Python39/python -m pip install pymupdf --quiet)",
+      "Bash(cmd /c \"C:\\\\Python39\\\\python.exe\" -c \"import fitz; print\\('pymupdf OK'\\)\")",
+      "Read(//c/Python39/**)",
+      "Bash(/c/Python39/python.exe --version)",
+      "Bash(powershell -Command \"Write-Host 'test'\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(powershell -Command \"C:\\\\Python39\\\\python.exe -m pip install pymupdf --quiet 2>&1\")",
+      "Bash(\"/c/Users/Josh/AppData/Local/Programs/Python/Python39/python.exe\" -m pip install pymupdf --quiet)",
+      "Bash(\"/c/Users/Josh/AppData/Local/Programs/Python/Python39/python.exe\" -m pip install pymupdf -i https://pypi.tuna.tsinghua.edu.cn/simple --trusted-host pypi.tuna.tsinghua.edu.cn)",
+      "Bash(\"/c/Users/Josh/AppData/Local/Programs/Python/Python39/python.exe\" \"f:/00_vscode/knowledge-base/scripts/extract_pdf.py\" \"G:/Obsidian/pcie_master/pcie_agent/pcie协议资料/NCB-PCI_Express_Base_6.0.1.pdf\" \"f:/00_vscode/knowledge-base/attachments\")",
+      "Bash(PYTHONIOENCODING=utf-8 \"/c/Users/Josh/AppData/Local/Programs/Python/Python39/python.exe\" \"f:/00_vscode/knowledge-base/scripts/extract_pdf.py\" \"G:/Obsidian/pcie_master/pcie_agent/pcie协议资料/NCB-PCI_Express_Base_6.0.1.pdf\" \"f:/00_vscode/knowledge-base/attachments\")",
+      "Bash(git -C \"f:/00_vscode/knowledge-base\" add .gitignore .obsidian/app.json .obsidian/appearance.json CLAUDE.md _index.md hardware/ scripts/extract_pdf.py attachments/_toc.txt)",
+      "Bash(git -C f:/00_vscode/knowledge-base commit -m ' *)",
+      "Bash(mkdir -p \"f:/00_vscode/knowledge-base/pcie/protocol\")",
+      "Bash(mkdir -p \"f:/00_vscode/knowledge-base/pcie/databook\")",
+      "Bash(mv \"f:/00_vscode/knowledge-base/hardware/pcie-base-spec-6.0.1.md\" \"f:/00_vscode/knowledge-base/pcie/protocol/pcie-base-spec-6.0.1.md\")",
+      "Bash(rmdir \"f:/00_vscode/knowledge-base/hardware\")",
+      "Bash(PYTHONIOENCODING=utf-8 \"/c/Users/Josh/AppData/Local/Programs/Python/Python39/python.exe\" \"f:/00_vscode/knowledge-base/scripts/extract_pdf.py\" \"G:/Obsidian/pcie_master/pcie_agent/pcie协议资料/DWC_pcie_ctl_dm_databook.pdf\" \"f:/00_vscode/knowledge-base/attachments\")",
+      "Bash(git -C \"f:/00_vscode/knowledge-base\" add .gitignore .obsidian/app.json .obsidian/appearance.json CLAUDE.md _index.md scripts/extract_pdf.py attachments/NCB-PCI_Express_Base_6.0.1_toc.txt attachments/DWC_pcie_ctl_dm_databook_toc.txt pcie/)",
+      "Bash(git -C \"f:/00_vscode/knowledge-base\" add --remove hardware/pcie-base-spec-6.0.1.md attachments/_toc.txt)",
+      "Bash(git -C \"f:/00_vscode/knowledge-base\" rm --cached \"attachments/_toc.txt\" \"hardware/pcie-base-spec-6.0.1.md\")",
+      "Bash(git -C \"f:/00_vscode/knowledge-base\" add pcie/msi-msix.md pcie/_index.md pcie/protocol/pcie-base-spec-6.0.1.md pcie/databook/dwc-pcie-ctl-dm-databook.md)",
+      "Bash(git add *)"
+    ],
+    "additionalDirectories": [
+      "f:\\00_vscode\\knowledge-base\\attachments"
+    ]
+  }
+}

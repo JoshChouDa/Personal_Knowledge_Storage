@@ -78,6 +78,25 @@ Synopsys DesignWare Cores PCIe Dual Mode Controller 的完整技术参考手册�
 - Gen6 Multistream 模式的具体实现细节（文档为 6.00a 版本，可能仍在演进）
 - AXI Bridge（Ch.4）与 Native PCIe 模式的差异
 
+### 按章节拆分的笔记（1 章 = 1 篇）
+
+| 章节 | 笔记 | 协议对应 |
+|------|------|---------|
+| Ch.1 Product Overview | [[dwc-ch1-overview]] | [[pcie-spec-ch1-intro]] |
+| Ch.2 Architecture | [[dwc-ch2-architecture]] | [[pcie-spec-ch4-phy-logical]] |
+| Ch.3 Controller Operations | [[dwc-ch3-operations]] | [[pcie-spec-ch2-tlp]] 等多章 |
+| Ch.4 Signal Interfaces | [[dwc-ch4-signals]] | [[pcie-spec-ch7-init-config]] |
+| Ch.5 AMBA | [[dwc-ch5-amba]] | — |
+| Ch.6 Legacy DMA | [[dwc-ch6-legacy-dma]] | — |
+| Ch.7 HDMA | [[dwc-ch7-hdma]] | — |
+| Ch.8 CCIX | [[dwc-ch8-ccix]] | — |
+| Ch.9 USB4 | [[dwc-ch9-usb4]] | — |
+| Ch.10 IDE | [[dwc-ch10-ide]] | [[pcie-spec-ch2-tlp]] |
+| Ch.11 Automotive | [[dwc-ch11-automotive]] | — |
+| Ch.12 Embedded EP | [[dwc-ch12-embedded-ep]] | [[pcie-spec-ch1-intro]] |
+| Ch.13 Parameters | [[dwc-ch13-parameters]] | — |
+
+理解型笔记：[[msi-msix]]（MSI/MSI-X — 串联协议 Ch.6.1.4+Ch.7.7 + DWC Ch.3.9+Ch.4.10-11）
+
 ## 相关笔记
 - [[pcie-base-spec-6.0.1]] — PCIe 6.0.1 协议规范，本 Databook 是其 DWC 实现
-- [[msi-msix]] — MSI/MSI-X 中断机制的理解型笔记，串联了协议定义和本 Databook 的硬件实现

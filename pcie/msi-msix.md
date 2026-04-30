@@ -7,8 +7,8 @@ PCIe 中断从 INTx（模拟线中断）演进到 MSI（Message Signaled Interru
 #pcie/interrupt #pcie/protocol #pcie/databook
 
 ## 来源
-- 协议规范: [[pcie-base-spec-6.0.1]] Ch.6.1.4 (MSI/MSI-X Operation, p670), Ch.7.7 (Capability Structures, p1016)
-- DWC 实现: [[dwc-pcie-ctl-dm-databook]] Ch.3.9 (Interrupts, p249), Ch.4.10-4.11 (MSI/MSI-X Interface, p453)
+- 协议定义: [[pcie-spec-ch6-system]] Ch.6.1.4（MSI/MSI-X 操作模型）+ [[pcie-spec-ch7-init-config]] Ch.7.7（Capability 寄存器布局）+ [[pcie-spec-ch2-tlp]]（Memory Write TLP）
+- DWC 实现: [[dwc-ch3-operations]] Ch.3.9（中断生成/接收）+ [[dwc-ch4-signals]] Ch.4.10-4.11（MSI/MSI-X Interface）+ [[dwc-ch5-amba]] Ch.5.4.4（MSI-GIC）
 - 日期: 2026-04-30
 
 ## 笔记
@@ -106,7 +106,8 @@ DWC Databook 把中断逻辑按角色分开：
 
 ## 与我相关
 <!-- TODO: 填写你实际工作中遇到的中断相关问题 -->
-- 
+- 在当前大多是的PCIe互连实现中，不仅有EP给RC发中断的需求，也有RC给EP发中断的需求，在软件视角来看，只有1对1的互连情况下，EP和RC的身份区分是模糊的，只有在初始化枚举阶段才有区别，正常建链之后就没什么区别了，那么RC给EP如何发送中断？
+- 在XP的车规SOC芯片中，通过在RC和EP的IP外部增加一个GIC组件：MSI64来实现这个功能，当RC给EP发送一笔MWr请求时，从EP测和SOC的连接处判断这个请求地址是否Match了MSI64中ITS Page地址，如果命中，则将这笔MWr的内容作为中断信息，转发给对应的GIC模块来通知EP侧的CPU来处理这个消息中断
 
 ## 待验证
 - DWC 的 MSI-GIC 接口 (Ch.5.4.4, p538) 是否为 ARM GIC 的专用加速通道？
@@ -114,5 +115,12 @@ DWC Databook 把中断逻辑按角色分开：
 - Gen6 Multistream 模式下中断的发送策略是否有变化？
 
 ## 相关笔记
-- [[pcie-base-spec-6.0.1]] — 协议规范：Ch.6.1.4 操作模型 + Ch.7.7 Capability 结构
-- [[dwc-pcie-ctl-dm-databook]] — DWC 实现：Ch.3.9 中断 + Ch.4.10-4.11 信号接口
+- [[pcie-spec-ch6-system]] — MSI/MSI-X 操作模型（协议 Ch.6.1.4）
+- [[pcie-spec-ch7-init-config]] — MSI/MSI-X Capability 寄存器布局（协议 Ch.7.7）
+- [[pcie-spec-ch2-tlp]] — MSI/MSI-X 的本质是一次 Memory Write TLP
+- [[dwc-ch3-operations]] — DWC 中断生成/接收（Databook Ch.3.9）
+- [[dwc-ch4-signals]] — DWC MSI/MSI-X 信号接口（Databook Ch.4.10-4.11）
+- [[dwc-ch5-amba]] — MSI-GIC 桥接（Databook Ch.5.4.4）
+- [[dwc-ch11-automotive]] — 车规 FuSa 中断（Databook Ch.11）
+- [[pcie-base-spec-6.0.1]] — 协议规范总索引
+- [[dwc-pcie-ctl-dm-databook]] — DWC Databook 总索引
