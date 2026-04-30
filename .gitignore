@@ -19,3 +19,7 @@ $RECYCLE.BIN/
 # Temporary files
 *.tmp
 *.bak
+
+# PDF extraction cache (derived data, not source knowledge)
+attachments/_full_text.txt
+attachments/_preview.txt
