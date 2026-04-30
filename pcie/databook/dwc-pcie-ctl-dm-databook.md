@@ -65,7 +65,7 @@ Synopsys DesignWare Cores PCIe Dual Mode Controller 的完整技术参考手册�
 | 电源管理 | Ch.7 | Ch.3.18 |
 | 错误处理 (AER) | Ch.8 | Ch.3.7（RAS） |
 | SR-IOV | Ch.9 | Ch.3.20 |
-| MSI/MSI-X | 后续章节 | Ch.3.9 |
+| MSI/MSI-X | 后续章节 | Ch.3.9 [[msi-msix]] |
 
 ## 与我相关
 - PCIe Agent 开发需要理解 DWC 控制器的寄存器接口（DBI/LBC），重点看 Ch.3.6
@@ -80,3 +80,4 @@ Synopsys DesignWare Cores PCIe Dual Mode Controller 的完整技术参考手册�
 
 ## 相关笔记
 - [[pcie-base-spec-6.0.1]] — PCIe 6.0.1 协议规范，本 Databook 是其 DWC 实现
+- [[msi-msix]] — MSI/MSI-X 中断机制的理解型笔记，串联了协议定义和本 Databook 的硬件实现

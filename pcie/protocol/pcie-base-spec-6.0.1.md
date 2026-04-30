@@ -60,5 +60,5 @@ PCIe 6.0.1 官方基础规范（PCI-SIG 发布），定义 PCI Express 架构的
 - 安全 (IDE/DOE) 和 CXL 相关的附录内容需确认位置
 
 ## 相关笔记
-<!-- 后续创建相关笔记后补充 -->
-<!-- [[pcie-topology]] [[pcie-tlp-format]] [[pcie-config-space]] [[pcie-error-handling]] [[pcie-ltssm]] -->
+- [[msi-msix]] — MSI/MSI-X 中断机制：协议定义 + DWC 实现对照
+- [[dwc-pcie-ctl-dm-databook]] — DWC Databook 是这份协议规范的硬件实现参考
