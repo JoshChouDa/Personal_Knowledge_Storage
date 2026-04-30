@@ -1,0 +1,21 @@
+# Obsidian volatile workspace state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/plugins/
+.obsidian/themes/
+.obsidian/community-plugins.json
+.obsidian/core-plugins.json
+.obsidian/core-plugins-migration.json
+.obsidian/hotkeys.json
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Claude Code local overrides
+.claude/settings.local.json
+
+# Temporary files
+*.tmp
+*.bak
